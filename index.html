@@ -1059,12 +1059,16 @@
       </div>
       <div class="subtab-bar" id="pending-pref-bar">
         <span>待確認依個人興趣優先排序</span>
-        <button type="button" class="filter-pill" id="only-pref-btn" onclick="toggleOnlyPreferred()">只看符合興趣分類</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="filter-pill" id="only-pref-btn" onclick="toggleOnlyPreferred()">只看符合興趣分類</button>
+          <button type="button" class="filter-pill" id="dismiss-all-pending-btn" style="border-color:var(--warn); color:var(--warn);" onclick="onDismissAllPending()">全部略過清空 (不扣分)</button>
+        </div>
       </div>
       <div class="subtab-bar" id="filtered-subbar" style="display:none;">
         <span>過濾檢視模式：</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="filter-pill active" id="sub-filtered-btn" onclick="setFilteredSubMode('已過濾')">偏好黑名單 (<span id="cnt-sub-filtered">0</span>)</button>
+          <button type="button" class="filter-pill" id="sub-dismissed-btn" onclick="setFilteredSubMode('已略過')">已略過 (<span id="cnt-sub-dismissed">0</span>)</button>
           <button type="button" class="filter-pill" id="sub-ignored-btn" onclick="setFilteredSubMode('已忽略')">已忽略雜訊 (<span id="cnt-sub-ignored">0</span>)</button>
         </div>
       </div>
@@ -1263,7 +1267,7 @@
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.2.1</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.2.2</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1275,13 +1279,13 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.2.1";
+    const PWA_VERSION = "1.2.2";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
     let appState = {
       deals: [],
-      counts: { pending: 0, notified: 0, interested: 0, filtered: 0, ignored: 0, total: 0 },
+      counts: { pending: 0, notified: 0, interested: 0, filtered: 0, dismissed: 0, ignored: 0, total: 0 },
       rules: [],
       categories: [],
       settings: {},
@@ -1298,6 +1302,8 @@
 
     let lastResumeSyncTime = 0;
     let toastTimer = null;
+    let inFlightMutations = 0;
+    let dashboardLoadSeq = 0;
 
     function getGasUrl() {
       return localStorage.getItem("custom_deals_gas_url") || DEFAULT_GAS_WEB_APP_URL;
@@ -1428,23 +1434,35 @@
       return false;
     }
 
-    function recomputeCountsFromDeals() {
-      const counts = { pending: 0, notified: 0, interested: 0, filtered: 0, ignored: 0, total: appState.deals.length };
-      for (let i = 0; i < appState.deals.length; i++) {
-        const st = appState.deals[i].status;
-        if (st === "待確認") counts.pending++;
-        else if (st === "已通知") counts.notified++;
-        else if (st === "已收藏") counts.interested++;
-        else if (st === "已過濾") counts.filtered++;
-        else if (st === "已忽略") counts.ignored++;
+    function statusToCountKey(status) {
+      if (status === "待確認") return "pending";
+      if (status === "已通知") return "notified";
+      if (status === "已收藏") return "interested";
+      if (status === "已過濾") return "filtered";
+      if (status === "已略過") return "dismissed";
+      if (status === "已忽略") return "ignored";
+      return "";
+    }
+
+    function adjustCountDelta(oldStatus, newStatus) {
+      if (oldStatus === newStatus) return;
+      if (!appState.counts) {
+        appState.counts = { pending: 0, notified: 0, interested: 0, filtered: 0, dismissed: 0, ignored: 0, total: appState.deals.length };
       }
-      appState.counts = counts;
+      const oldKey = statusToCountKey(oldStatus);
+      const newKey = statusToCountKey(newStatus);
+      if (oldKey) appState.counts[oldKey] = Math.max(0, Number(appState.counts[oldKey] || 0) - 1);
+      if (newKey) appState.counts[newKey] = Number(appState.counts[newKey] || 0) + 1;
     }
 
     function loadDashboard(showFeedback) {
+      const seq = ++dashboardLoadSeq;
       setSyncStatus("syncing", "正在與雲端同步最新優惠...");
-      callBackendApi("getDashboardData", { limit: 400 })
+      callBackendApi("getDashboardData", {})
         .then(function(res) {
+          if (seq !== dashboardLoadSeq || inFlightMutations > 0) {
+            return;
+          }
           if (!res || !res.success) {
             throw new Error(res && res.message ? res.message : "讀取失敗");
           }
@@ -1493,6 +1511,8 @@
     function setFilteredSubMode(mode) {
       appState.filteredSubMode = mode;
       document.getElementById("sub-filtered-btn").classList.toggle("active", mode === "已過濾");
+      const disBtn = document.getElementById("sub-dismissed-btn");
+      if (disBtn) disBtn.classList.toggle("active", mode === "已略過");
       document.getElementById("sub-ignored-btn").classList.toggle("active", mode === "已忽略");
       renderDeals();
     }
@@ -1564,8 +1584,10 @@
       document.getElementById("cnt-pending").textContent = c.pending || 0;
       document.getElementById("cnt-notified").textContent = c.notified || 0;
       document.getElementById("cnt-interested").textContent = c.interested || 0;
-      document.getElementById("cnt-filtered").textContent = (c.filtered || 0) + (c.ignored || 0);
+      document.getElementById("cnt-filtered").textContent = (c.filtered || 0) + (c.dismissed || 0) + (c.ignored || 0);
       document.getElementById("cnt-sub-filtered").textContent = c.filtered || 0;
+      const subDis = document.getElementById("cnt-sub-dismissed");
+      if (subDis) subDis.textContent = c.dismissed || 0;
       document.getElementById("cnt-sub-ignored").textContent = c.ignored || 0;
     }
 
@@ -1671,7 +1693,7 @@
             '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>' +
             '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為 LINE 推播</button>' +
           '</div>';
-        } else if (d.status === "已過濾" || d.status === "已忽略") {
+        } else if (d.status === "已過濾" || d.status === "已略過" || d.status === "已忽略") {
           actionsHtml = '<div class="deal-actions">' +
             '<button type="button" class="act-btn" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">還原至待確認</button>' +
             '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">加入收藏</button>' +
@@ -1687,10 +1709,16 @@
         }
 
         const safeDomId = "raw_" + escapeHtml(d.id).replace(/[^a-zA-Z0-9_-]/g, "_");
+        const quickDismissBtn = d.status === "待確認"
+          ? '<button type="button" class="kw-track-btn" style="background:var(--card-soft); color:var(--text-muted); border:1px solid var(--card-border);" title="單純略過此則（不扣分、不收藏、未刪除）" onclick="onDismissDeal(\'' + escapeJsStr(d.id) + '\')">略過</button>'
+          : '';
         return '<article class="deal-card" id="card_' + escapeHtml(d.id) + '">' +
           '<div class="deal-meta-top">' +
             '<div class="badge-group">' + badges + '</div>' +
-            '<span class="deal-time">' + escapeHtml(d.receivedAt) + '</span>' +
+            '<div style="display:flex; align-items:center; gap:6px;">' +
+              '<span class="deal-time">' + escapeHtml(d.receivedAt) + '</span>' +
+              quickDismissBtn +
+            '</div>' +
           '</div>' +
           '<div class="deal-body">' +
             '<h3 class="deal-title">' + escapeHtml(d.titleSummary) + '</h3>' +
@@ -1722,18 +1750,21 @@
     function onMarkNotInterested(dealId) {
       const idx = appState.deals.findIndex(function(d) { return d.id === dealId; });
       if (idx !== -1) {
+        const prevStatus = appState.deals[idx].status;
         appState.deals[idx].status = "已過濾";
         appState.deals[idx].reason = "使用者標記沒興趣";
-        recomputeCountsFromDeals();
+        adjustCountDelta(prevStatus, "已過濾");
         saveCache();
         renderAll();
       }
       showToast("已標記沒興趣，正在同步學習權重...");
+      inFlightMutations++;
       callBackendApi("markNotInterested", { dealId: dealId })
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success) {
             if (Array.isArray(res.rules)) appState.rules = res.rules;
-            if (res.autoFilteredCount > 0 || (res.newlyBlockedRules && res.newlyBlockedRules.length > 0)) {
+            if ((res.autoFilteredCount > 0 || (res.newlyBlockedRules && res.newlyBlockedRules.length > 0)) && inFlightMutations === 0) {
               showToast(res.message);
               loadDashboard(false);
             } else {
@@ -1743,7 +1774,72 @@
           }
         })
         .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           showToast("同步失敗：" + err.message);
+        });
+    }
+
+    function onDismissDeal(dealId) {
+      const idx = appState.deals.findIndex(function(d) { return d.id === dealId; });
+      if (idx !== -1) {
+        const prevStatus = appState.deals[idx].status;
+        appState.deals[idx].status = "已略過";
+        appState.deals[idx].reason = "使用者略過（不扣分、不推播）";
+        adjustCountDelta(prevStatus, "已略過");
+        saveCache();
+        renderAll();
+      }
+      showToast("已略過此優惠（不扣分、未刪除）");
+      inFlightMutations++;
+      callBackendApi("dismissDeal", { dealId: dealId })
+        .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          if (res && res.success) {
+            saveCache();
+          }
+        })
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("同步失敗：" + err.message);
+        });
+    }
+
+    function onDismissAllPending() {
+      const pendingCount = Number((appState.counts && appState.counts.pending) || 0);
+      if (pendingCount === 0) {
+        showToast("目前待確認已經是空的");
+        return;
+      }
+      if (!confirm("確定要將全部 " + pendingCount + " 筆「待確認」移至「已略過」嗎？\n\n不會刪除試算表資料、不會扣分、也不會觸發推播，之後隨時可在「已過濾 / 已略過」找回。")) {
+        return;
+      }
+
+      appState.deals.forEach(function(d) {
+        if (d.status === "待確認") {
+          d.status = "已略過";
+          d.reason = "一鍵全部略過（不扣分、不推播）";
+        }
+      });
+      appState.counts.dismissed = Number(appState.counts.dismissed || 0) + pendingCount;
+      appState.counts.pending = 0;
+      saveCache();
+      renderAll();
+      showToast("正在將全部 " + pendingCount + " 筆待確認移至已略過...");
+
+      inFlightMutations++;
+      callBackendApi("dismissAllPending", {})
+        .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          if (res && res.success) {
+            showToast(res.message || "已全部略過清空待確認");
+            if (inFlightMutations === 0) loadDashboard(false);
+          } else {
+            showToast((res && res.message) ? res.message : "清空失敗");
+          }
+        })
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("清空失敗：" + err.message);
         });
     }
 
@@ -1753,25 +1849,31 @@
       let localSweep = 0;
       appState.deals.forEach(function(d) {
         if (d.id === dealId || (d.status === "待確認" && d.category === category)) {
+          const prevStatus = d.status;
           d.status = "已過濾";
           d.reason = "一鍵封鎖分類：" + category;
+          adjustCountDelta(prevStatus, "已過濾");
           localSweep++;
         }
       });
-      recomputeCountsFromDeals();
       saveCache();
       renderAll();
       showToast("已封鎖分類「" + category + "」，共移除 " + localSweep + " 筆待確認");
 
+      inFlightMutations++;
       callBackendApi("blockRule", { dealId: dealId, targetType: "分類", value: category })
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success) {
             if (Array.isArray(res.rules)) appState.rules = res.rules;
             saveCache();
             showToast(res.message);
           }
         })
-        .catch(function(err) { showToast("同步封鎖失敗：" + err.message); });
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("同步封鎖失敗：" + err.message);
+        });
     }
 
     function quickBlockKeyword(dealId, keyword) {
@@ -1782,25 +1884,31 @@
         const hasKw = (d.keywords || []).some(function(k) { return k.toLowerCase() === kwLow; }) ||
           String(d.rawText || "").toLowerCase().indexOf(kwLow) !== -1;
         if (d.id === dealId || (d.status === "待確認" && hasKw)) {
+          const prevStatus = d.status;
           d.status = "已過濾";
           d.reason = "一鍵封鎖關鍵字：" + keyword;
+          adjustCountDelta(prevStatus, "已過濾");
           localSweep++;
         }
       });
-      recomputeCountsFromDeals();
       saveCache();
       renderAll();
       showToast("已封鎖關鍵字「" + keyword + "」，移除 " + localSweep + " 筆相符項目");
 
+      inFlightMutations++;
       callBackendApi("blockRule", { dealId: dealId, targetType: "關鍵字", value: keyword })
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success) {
             if (Array.isArray(res.rules)) appState.rules = res.rules;
             saveCache();
             showToast(res.message);
           }
         })
-        .catch(function(err) { showToast("同步封鎖失敗：" + err.message); });
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("同步封鎖失敗：" + err.message);
+        });
     }
 
     function quickTrackKeyword(dealId, keyword) {
@@ -1832,20 +1940,23 @@
       });
 
       if (deal && !wasNotified) {
+        const prevStatus = deal.status;
         deal.status = "已收藏";
         deal.reason = "收藏並追蹤：" + keyword;
-        recomputeCountsFromDeals();
+        adjustCountDelta(prevStatus, "已收藏");
       }
       saveCache();
       renderAll();
       showToast("已追蹤關鍵字「" + keyword + "」，之後出現就會推播通知");
 
+      inFlightMutations++;
       const apiPromise = wasNotified
         ? callBackendApi("addRule", { ruleType: "關注關鍵字", value: keyword })
         : callBackendApi("markInterested", { dealId: dealId, subscribeTarget: "關鍵字", subscribeValue: keyword });
 
       apiPromise
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success) {
             if (Array.isArray(res.rules)) appState.rules = res.rules;
             saveCache();
@@ -1853,27 +1964,36 @@
             showToast(res.message || ("已追蹤關鍵字「" + keyword + "」"));
           }
         })
-        .catch(function(err) { showToast("追蹤同步失敗：" + err.message); });
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("追蹤同步失敗：" + err.message);
+        });
     }
 
     function onMarkInterestedSimple(dealId) {
       const idx = appState.deals.findIndex(function(d) { return d.id === dealId; });
       if (idx !== -1) {
+        const prevStatus = appState.deals[idx].status;
         appState.deals[idx].status = "已收藏";
         appState.deals[idx].reason = "使用者標記有興趣";
-        recomputeCountsFromDeals();
+        adjustCountDelta(prevStatus, "已收藏");
         saveCache();
         renderAll();
       }
       showToast("已收藏此優惠");
+      inFlightMutations++;
       callBackendApi("markInterested", { dealId: dealId })
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success && Array.isArray(res.rules)) {
             appState.rules = res.rules;
             saveCache();
           }
         })
-        .catch(function(err) { showToast("同步失敗：" + err.message); });
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("同步失敗：" + err.message);
+        });
     }
 
     function openTrackModal(dealId) {
@@ -1914,23 +2034,27 @@
       const subVal = enableTrack ? document.getElementById("track-value-input").value.trim() : "";
 
       closeModal("track-modal");
+      const prevStatus = deal.status;
       deal.status = "已收藏";
       deal.reason = subVal ? ("收藏並追蹤：" + subVal) : "使用者標記有興趣";
-      recomputeCountsFromDeals();
+      adjustCountDelta(prevStatus, "已收藏");
       saveCache();
       renderAll();
 
+      inFlightMutations++;
       callBackendApi("markInterested", {
         dealId: deal.id,
         subscribeTarget: targetType,
         subscribeValue: subVal
       }).then(function(res) {
+        inFlightMutations = Math.max(0, inFlightMutations - 1);
         if (res && res.success) {
           if (Array.isArray(res.rules)) appState.rules = res.rules;
           saveCache();
           showToast(res.message);
         }
       }).catch(function(err) {
+        inFlightMutations = Math.max(0, inFlightMutations - 1);
         showToast("儲存失敗：" + err.message);
       });
     }
@@ -1938,17 +2062,23 @@
     function onRestoreDeal(dealId, targetStatus) {
       const idx = appState.deals.findIndex(function(d) { return d.id === dealId; });
       if (idx !== -1) {
+        const prevStatus = appState.deals[idx].status;
         appState.deals[idx].status = targetStatus;
         appState.deals[idx].reason = "使用者手動還原為" + targetStatus;
-        recomputeCountsFromDeals();
+        adjustCountDelta(prevStatus, targetStatus);
         saveCache();
         renderAll();
       }
+      inFlightMutations++;
       callBackendApi("restoreDeal", { dealId: dealId, status: targetStatus })
         .then(function(res) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
           if (res && res.success) showToast(res.message);
         })
-        .catch(function(err) { showToast("還原失敗：" + err.message); });
+        .catch(function(err) {
+          inFlightMutations = Math.max(0, inFlightMutations - 1);
+          showToast("還原失敗：" + err.message);
+        });
     }
 
     // Rules Modal
@@ -2369,7 +2499,7 @@
     }
 
     function handleForegroundResume() {
-      if (!window.__dealsAppInited) return;
+      if (!window.__dealsAppInited || inFlightMutations > 0) return;
       const now = Date.now();
       if (now - lastResumeSyncTime < 4000) return;
       lastResumeSyncTime = now;
