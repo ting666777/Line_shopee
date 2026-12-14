@@ -1196,6 +1196,11 @@
           <input type="password" id="set-bark-key" class="form-input" placeholder="直接貼上 Bark App 複製的網址（如 https://api.day.app/xxxxx/...）">
         </div>
 
+        <div class="form-group">
+          <label class="form-label">Bark 自訂通知圖示網址（PNG / JPG，留空使用預設橘色購物袋圖示）</label>
+          <input type="text" id="set-bark-icon-url" class="form-input" placeholder="https://ting666777.github.io/Line_shopee/bark-icon.png">
+        </div>
+
         <label class="switch-row" style="cursor:pointer;">
           <span>啟用 Bark 免費無限推播通知（iOS 推薦）</span>
           <input type="checkbox" id="set-bark-enabled" checked>
@@ -1278,7 +1283,7 @@
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.3.0</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.3.1</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1290,7 +1295,7 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.3.0";
+    const PWA_VERSION = "1.3.1";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
@@ -2300,6 +2305,7 @@
         ? ("已設定 " + (s.barkKeyPreview || ""))
         : "尚未設定";
       document.getElementById("set-bark-key").value = "";
+      document.getElementById("set-bark-icon-url").value = s.BARK_ICON_URL || "https://ting666777.github.io/Line_shopee/bark-icon.png";
       document.getElementById("set-bark-enabled").checked = String(s.BARK_NOTIFY_ENABLED || "TRUE").toUpperCase() !== "FALSE";
 
       document.getElementById("token-status-badge").textContent = s.hasLineToken
@@ -2345,6 +2351,7 @@
 
       const payloadSettings = {
         BARK_NOTIFY_ENABLED: document.getElementById("set-bark-enabled").checked ? "TRUE" : "FALSE",
+        BARK_ICON_URL: document.getElementById("set-bark-icon-url").value.trim() || "https://ting666777.github.io/Line_shopee/bark-icon.png",
         LINE_TARGET_ID: document.getElementById("set-line-target").value.trim(),
         LINE_NOTIFY_ENABLED: document.getElementById("set-line-enabled").checked ? "TRUE" : "FALSE",
         FREE_OVERRIDE_BLACKLIST: document.getElementById("set-free-override").checked ? "TRUE" : "FALSE",
