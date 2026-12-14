@@ -579,7 +579,7 @@
       line-height: 1.4;
     }
 
-    /* Keyword chips */
+    /* Keyword chips - Apple Minimalist */
     .kw-row {
       display: flex;
       align-items: center;
@@ -590,11 +590,11 @@
     .kw-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: var(--card-soft);
       border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 3px 6px 3px 8px;
+      border-radius: 999px;
+      padding: 4px 7px 4px 10px;
       font-size: 0.74rem;
       color: var(--text);
     }
@@ -612,10 +612,10 @@
       border: none;
       background: var(--bad-soft);
       color: var(--bad);
-      border-radius: 5px;
-      padding: 2px 5px;
+      border-radius: 999px;
+      padding: 2px 7px;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -630,10 +630,10 @@
       border: none;
       background: var(--accent-soft);
       color: var(--accent);
-      border-radius: 5px;
-      padding: 2px 6px;
+      border-radius: 999px;
+      padding: 2px 7px;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -1346,7 +1346,7 @@
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.5.0</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.5.1</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1358,7 +1358,7 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.5.0";
+    const PWA_VERSION = "1.5.1";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
@@ -1786,52 +1786,51 @@
 
         let actionsHtml = "";
         if (d.status === "待確認") {
-          actionsHtml = '<div class="deal-actions cols-4">' +
+          actionsHtml = '<div class="deal-actions">' +
             '<button type="button" class="act-btn subtle" onclick="onDismissDeal(\'' + escapeJsStr(d.id) + '\')">略過</button>' +
             '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">沒興趣</button>' +
             '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>' +
-            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">更多</button>' +
+          '</div>' +
+          '<div class="deal-actions cols-2" style="padding-top:0;">' +
+            (canBlockCat
+              ? '<button type="button" class="act-btn block-cat" onclick="onBlockCategory(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(d.category) + '\')">封鎖分類：' + escapeHtml(d.category) + '</button>'
+              : '<button type="button" class="act-btn subtle" disabled style="opacity:0.45; cursor:not-allowed;">不封鎖泛用分類</button>') +
+            '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為推播</button>' +
           '</div>';
         } else if (d.status === "已過濾" || d.status === "已略過" || d.status === "已忽略") {
-          actionsHtml = '<div class="deal-actions">' +
-            '<button type="button" class="act-btn subtle" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">還原</button>' +
-            '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>' +
-            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">詳情</button>' +
+          actionsHtml = '<div class="deal-actions cols-2">' +
+            '<button type="button" class="act-btn subtle" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">還原至待確認</button>' +
+            '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">加入收藏</button>' +
           '</div>';
         } else {
           actionsHtml = '<div class="deal-actions">' +
             '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為推播</button>' +
+            '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">沒興趣</button>' +
             (d.status === "已通知"
               ? '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>'
               : '<button type="button" class="act-btn subtle" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">移回待確認</button>') +
-            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">更多</button>' +
           '</div>';
         }
-
-        const drawerExtraActions = '<div class="deal-actions cols-2" style="padding-top:0;">' +
-          '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為推播關鍵字 / 分類</button>' +
-          (canBlockCat
-            ? '<button type="button" class="act-btn block-cat" onclick="onBlockCategory(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(d.category) + '\')">封鎖分類：' + escapeHtml(d.category) + '</button>'
-            : '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">標記沒興趣</button>') +
-        '</div>';
 
         return '<article class="deal-card" id="card_' + escapeHtml(d.id) + '">' +
           '<div class="deal-meta-top">' +
             '<div class="meta-line">' + highlightTag + '<span>' + escapeHtml(metaText) + '</span></div>' +
-            '<span class="deal-time">' + escapeHtml(shortTime) + '</span>' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span class="deal-time">' + escapeHtml(shortTime) + '</span>' +
+              '<button type="button" class="raw-toggle" style="padding:0; font-size:0.72rem;" onclick="toggleRawBox(\'' + safeDomId + '\')">原文</button>' +
+            '</div>' +
           '</div>' +
           '<div class="deal-body">' +
             '<h3 class="deal-title">' + escapeHtml(d.titleSummary) + '</h3>' +
             priceHtml +
           '</div>' +
+          kwHtml +
           linksHtml +
-          actionsHtml +
           '<div class="card-details-drawer" id="' + safeDomId + '">' +
-            kwHtml +
-            drawerExtraActions +
             (d.reason ? '<div class="deal-reason">' + escapeHtml(d.reason) + (d.lineSent && d.lineSent !== "否" ? ' · 推播：' + escapeHtml(d.lineSent) : '') + '</div>' : '') +
             '<div class="raw-box open">' + escapeHtml(d.rawText) + '</div>' +
           '</div>' +
+          actionsHtml +
         '</article>';
       });
 
