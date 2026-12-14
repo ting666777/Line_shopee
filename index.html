@@ -20,113 +20,121 @@
         var safe = valids.indexOf(t) !== -1 ? t : "dark";
         document.documentElement.setAttribute("data-theme", safe);
         var bgs = {
-          "dark": "#0b0f19",
-          "white": "#f8fafc",
+          "dark": "#000000",
+          "white": "#f5f5f7",
           "milktea": "#f6efe6",
           "pink": "#fdf2f8",
           "cyberpunk": "#080012"
         };
         var m = document.getElementById("theme-color-meta") || document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", bgs[safe] || "#0b0f19");
+        if (m) m.setAttribute("content", bgs[safe] || "#000000");
       } catch (e) {}
     })();
   </script>
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #0b0f19;
-      --card: #151d2f;
-      --card-soft: #111827;
-      --card-border: #243049;
-      --text: #f1f5f9;
-      --text-muted: #8292ab;
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --good: #34d399;
-      --good-soft: rgba(52, 211, 153, 0.16);
-      --bad: #fb7185;
-      --bad-soft: rgba(251, 113, 133, 0.16);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.15);
-      --info: #38bdf8;
-      --info-soft: rgba(56, 189, 248, 0.15);
-      --hero-bg: linear-gradient(145deg, #162035, #111827);
-      --pill-active-bg: #1f293d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --radius: 16px;
+      --bg: #000000;
+      --nav-bg: rgba(28, 28, 30, 0.78);
+      --card: #1c1c1e;
+      --card-soft: #2c2c2e;
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --text-muted: #8e8e93;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --good: #30d158;
+      --good-soft: rgba(48, 209, 88, 0.15);
+      --bad: #ff453a;
+      --bad-soft: rgba(255, 69, 58, 0.15);
+      --warn: #ff9f0a;
+      --warn-soft: rgba(255, 159, 10, 0.16);
+      --info: #64d2ff;
+      --info-soft: rgba(100, 210, 255, 0.15);
+      --seg-track: #1c1c1e;
+      --seg-thumb: #3a3a3c;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --radius: 18px;
     }
 
     [data-theme="white"] {
-      --bg: #f8fafc;
+      --bg: #f5f5f7;
+      --nav-bg: rgba(255, 255, 255, 0.78);
       --card: #ffffff;
-      --card-soft: #f1f5f9;
-      --card-border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.12);
-      --good: #059669;
-      --good-soft: rgba(5, 150, 105, 0.12);
-      --bad: #e11d48;
-      --bad-soft: rgba(225, 29, 72, 0.1);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.12);
-      --info: #0284c7;
-      --info-soft: rgba(2, 132, 199, 0.12);
-      --hero-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
-      --pill-active-bg: #ffffff;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --card-soft: #f2f2f7;
+      --card-border: rgba(0, 0, 0, 0.06);
+      --text: #1d1d1f;
+      --text-muted: #86868b;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --good: #28a745;
+      --good-soft: rgba(40, 167, 69, 0.1);
+      --bad: #ff3b30;
+      --bad-soft: rgba(255, 59, 48, 0.1);
+      --warn: #ff9500;
+      --warn-soft: rgba(255, 149, 0, 0.12);
+      --info: #0071e3;
+      --info-soft: rgba(0, 113, 227, 0.1);
+      --seg-track: #e8e8ed;
+      --seg-thumb: #ffffff;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+      --radius: 18px;
     }
 
     [data-theme="milktea"] {
       --bg: #f6efe6;
+      --nav-bg: rgba(255, 253, 249, 0.82);
       --card: #fffdf9;
-      --card-soft: #eee4d6;
-      --card-border: #dfcfbb;
-      --text: #4a3b32;
+      --card-soft: #f1e8dc;
+      --card-border: rgba(139, 118, 103, 0.15);
+      --text: #3d3129;
       --text-muted: #8b7667;
-      --accent: #a67c52;
-      --accent-soft: rgba(166, 124, 82, 0.16);
+      --accent: #9c7148;
+      --accent-soft: rgba(156, 113, 72, 0.13);
       --good: #4a8c6f;
-      --good-soft: rgba(74, 140, 111, 0.15);
+      --good-soft: rgba(74, 140, 111, 0.13);
       --bad: #c65d47;
-      --bad-soft: rgba(198, 93, 71, 0.15);
+      --bad-soft: rgba(198, 93, 71, 0.13);
       --warn: #b7791f;
-      --warn-soft: rgba(183, 121, 31, 0.14);
+      --warn-soft: rgba(183, 121, 31, 0.13);
       --info: #5c7c99;
-      --info-soft: rgba(92, 124, 153, 0.14);
-      --hero-bg: linear-gradient(145deg, #fffdf9, #f3e8d8);
-      --pill-active-bg: #ffffff;
-      --shadow: 0 6px 20px rgba(74, 59, 50, 0.08);
+      --info-soft: rgba(92, 124, 153, 0.13);
+      --seg-track: #ebe0d2;
+      --seg-thumb: #fffdf9;
+      --shadow: 0 2px 14px rgba(74, 59, 50, 0.05);
+      --radius: 18px;
     }
 
     [data-theme="pink"] {
       --bg: #fdf2f8;
-      --card: #fffafc;
+      --nav-bg: rgba(255, 250, 252, 0.82);
+      --card: #ffffff;
       --card-soft: #fce7f3;
-      --card-border: #f5c2dc;
-      --text: #701a46;
-      --text-muted: #ad537c;
-      --accent: #ec4899;
-      --accent-soft: rgba(236, 72, 153, 0.14);
+      --card-border: rgba(219, 39, 119, 0.12);
+      --text: #500724;
+      --text-muted: #9d4b71;
+      --accent: #db2777;
+      --accent-soft: rgba(219, 39, 119, 0.11);
       --good: #059669;
-      --good-soft: rgba(5, 150, 105, 0.13);
+      --good-soft: rgba(5, 150, 105, 0.11);
       --bad: #e11d48;
-      --bad-soft: rgba(225, 29, 72, 0.12);
+      --bad-soft: rgba(225, 29, 72, 0.11);
       --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.14);
+      --warn-soft: rgba(217, 119, 6, 0.12);
       --info: #0284c7;
-      --info-soft: rgba(2, 132, 199, 0.12);
-      --hero-bg: linear-gradient(145deg, #fffafc, #fce7f3);
-      --pill-active-bg: #ffffff;
-      --shadow: 0 6px 20px rgba(112, 26, 70, 0.07);
+      --info-soft: rgba(2, 132, 199, 0.11);
+      --seg-track: #f9d8e9;
+      --seg-thumb: #ffffff;
+      --shadow: 0 2px 14px rgba(112, 26, 70, 0.05);
+      --radius: 18px;
     }
 
     [data-theme="cyberpunk"] {
       --bg: #080012;
+      --nav-bg: rgba(19, 4, 40, 0.82);
       --card: #130428;
       --card-soft: #1d083a;
-      --card-border: #00f0ff;
+      --card-border: rgba(0, 240, 255, 0.25);
       --text: #fcee09;
       --text-muted: #00f0ff;
       --accent: #ff007f;
@@ -139,9 +147,10 @@
       --warn-soft: rgba(252, 238, 9, 0.15);
       --info: #00f0ff;
       --info-soft: rgba(0, 240, 255, 0.16);
-      --hero-bg: linear-gradient(145deg, #1f073b, #0c021c);
-      --pill-active-bg: #290a52;
-      --shadow: 0 8px 28px rgba(0, 240, 255, 0.15);
+      --seg-track: #1a0635;
+      --seg-thumb: #2b0b57;
+      --shadow: 0 4px 20px rgba(0, 240, 255, 0.12);
+      --radius: 18px;
     }
 
     * {
@@ -152,7 +161,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -161,19 +171,22 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 14px 14px 36px;
+      padding: 12px 16px 40px;
     }
 
-    /* Header */
+    /* Apple Frosted Sticky Header */
     .top-header {
-      background: var(--hero-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 16px;
+      margin: -12px -16px 14px;
     }
 
     .header-row {
@@ -181,33 +194,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin: 0;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 2px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .status-dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--good);
     }
@@ -229,77 +240,96 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      border: 1px solid var(--card-border);
-      background: var(--card-soft);
+      gap: 4px;
+      border: none;
+      background: transparent;
       color: var(--text);
-      border-radius: 10px;
-      padding: 7px 11px;
+      border-radius: 999px;
+      padding: 7px 10px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--card-soft);
     }
 
     .icon-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .icon-btn.primary {
       background: var(--accent);
-      border-color: var(--accent);
       color: #ffffff;
+      padding: 7px 13px;
+    }
+
+    .icon-btn.primary:hover {
+      background: var(--accent);
+      opacity: 0.92;
     }
 
     .icon-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    /* Tabs */
+    @media (max-width: 440px) {
+      .header-actions .btn-txt { display: none; }
+      .header-actions .icon-btn { padding: 8px; }
+      .header-actions .icon-btn.primary { padding: 8px 11px; }
+    }
+
+    /* Apple Segmented Control */
     .tabs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 3px;
+      background: var(--seg-track);
+      padding: 3px;
+      border-radius: 13px;
       margin-bottom: 12px;
+      border: 1px solid var(--card-border);
     }
 
     .tab-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 13px;
-      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 4px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 1px;
     }
 
     .tab-card.active {
-      background: var(--pill-active-bg);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+      background: var(--seg-thumb);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
 
     .tab-count {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.1;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
 
     .tab-label {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -308,34 +338,39 @@
       color: var(--text);
     }
 
-    .tab-pending .tab-count { color: var(--warn); }
-    .tab-notified .tab-count { color: var(--good); }
-    .tab-interested .tab-count { color: var(--info); }
-    .tab-filtered .tab-count { color: var(--text-muted); }
+    .tab-pending.active .tab-count { color: var(--accent); }
+    .tab-notified.active .tab-count { color: var(--good); }
+    .tab-interested.active .tab-count { color: var(--info); }
 
-    /* Filters */
+    /* Compact Apple Search & Progressive Disclosure Filter Bar */
     .filter-panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .search-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .search-box {
       position: relative;
       display: flex;
       align-items: center;
+      flex: 1;
     }
 
     .search-box svg {
       position: absolute;
-      left: 11px;
-      width: 16px;
-      height: 16px;
+      left: 12px;
+      width: 15px;
+      height: 15px;
       color: var(--text-muted);
       pointer-events: none;
     }
@@ -343,16 +378,54 @@
     .search-input {
       width: 100%;
       padding: 9px 12px 9px 34px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--card-border);
-      background: var(--card-soft);
+      background: var(--card);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .filter-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-toggle-btn.has-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .filter-drawer.open {
+      display: flex;
     }
 
     .pill-strip {
@@ -368,19 +441,19 @@
 
     .filter-pill {
       white-space: nowrap;
-      border: 1px solid var(--card-border);
+      border: none;
       background: var(--card-soft);
       color: var(--text-muted);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .filter-pill.active {
       background: var(--accent);
-      border-color: var(--accent);
       color: #ffffff;
     }
 
@@ -389,28 +462,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--card-border);
-      font-size: 0.78rem;
+      padding: 2px 2px 0;
+      font-size: 0.76rem;
       color: var(--text-muted);
+      flex-wrap: wrap;
     }
 
-    /* Deal Cards */
+    /* Apple Minimalist Deal Cards */
     .deal-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .deal-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
@@ -418,95 +491,83 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .badge-group {
+    .meta-line {
+      font-size: 0.74rem;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
-    .badge {
+    .meta-highlight {
       display: inline-flex;
       align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      background: var(--card-soft);
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-    }
-
-    .badge.free {
       background: var(--good-soft);
-      border-color: var(--good);
       color: var(--good);
     }
 
-    .badge.watch {
+    .meta-highlight.accent {
       background: var(--accent-soft);
-      border-color: var(--accent);
       color: var(--accent);
-    }
-
-    .badge.cat {
-      background: var(--info-soft);
-      border-color: transparent;
-      color: var(--info);
-    }
-
-    .badge.merged {
-      background: var(--warn-soft);
-      border-color: transparent;
-      color: var(--warn);
-    }
-
-    .deal-time {
-      font-size: 0.72rem;
-      color: var(--text-muted);
     }
 
     .deal-body {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
     }
 
     .deal-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.45;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: -0.01em;
       margin: 0;
       word-break: break-word;
+      color: var(--text);
     }
 
     .price-box {
       flex-shrink: 0;
       text-align: right;
-      background: var(--card-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 5px 10px;
-      min-width: 68px;
+      font-variant-numeric: tabular-nums;
+      padding-top: 1px;
     }
 
     .price-main {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--good);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
       line-height: 1.2;
     }
 
     .price-sub {
-      font-size: 0.7rem;
-      color: var(--warn);
-      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
       margin-top: 2px;
+    }
+
+    .card-details-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .card-details-drawer.open {
+      display: flex;
     }
 
     .deal-reason {
@@ -643,40 +704,37 @@
       display: block;
     }
 
-    /* Action Footer */
+    /* Action Footer - Apple Minimalist */
     .deal-actions {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      padding-top: 8px;
-      border-top: 1px solid var(--card-border);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 4px;
     }
 
     .deal-actions.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .deal-actions.cols-2 {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (min-width: 580px) {
-      .deal-actions.cols-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
     .act-btn {
-      border: 1px solid var(--card-border);
+      border: none;
       background: var(--card-soft);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       text-align: center;
-      transition: transform 0.1s ease;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     .act-btn:active { transform: scale(0.97); }
@@ -684,26 +742,27 @@
 
     .act-btn.dislike {
       background: var(--bad-soft);
-      border-color: transparent;
       color: var(--bad);
     }
 
     .act-btn.block-cat {
       background: var(--card-soft);
-      border-color: var(--bad);
       color: var(--bad);
     }
 
     .act-btn.like {
-      background: var(--good-soft);
-      border-color: transparent;
-      color: var(--good);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .act-btn.track {
-      background: var(--accent-soft);
-      border-color: transparent;
-      color: var(--accent);
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .act-btn.subtle {
+      background: var(--card-soft);
+      color: var(--text-muted);
     }
 
     .empty-state {
@@ -985,33 +1044,28 @@
     <header class="top-header">
       <div class="header-row">
         <div>
-          <h1 class="brand-title">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-            優惠情報過濾中心
-          </h1>
+          <h1 class="brand-title">優惠情報</h1>
           <div class="brand-sub">
             <span class="status-dot" id="sync-dot"></span>
             <span id="sync-status-text">載入快取中</span>
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="icon-btn" onclick="openImportModal()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            匯入測試
-          </button>
-          <button type="button" class="icon-btn" onclick="openRulesModal()">
+          <button type="button" class="icon-btn" title="規則管理" onclick="openRulesModal()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-            規則管理
+            <span class="btn-txt">規則</span>
           </button>
-          <button type="button" class="icon-btn" onclick="openSettingsModal()">
+          <button type="button" class="icon-btn" title="匯入測試" onclick="openImportModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span class="btn-txt">匯入</span>
+          </button>
+          <button type="button" class="icon-btn" title="系統設定" onclick="openSettingsModal()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            設定
+            <span class="btn-txt">設定</span>
           </button>
-          <button type="button" class="icon-btn primary" onclick="loadDashboard(true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-            重新整理
+          <button type="button" class="icon-btn primary" title="重新整理" onclick="loadDashboard(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span class="btn-txt">同步</span>
           </button>
         </div>
       </div>
@@ -1024,7 +1078,7 @@
       </div>
       <div class="tab-card tab-notified" id="tab-已通知" onclick="switchTab('已通知')">
         <span class="tab-count" id="cnt-notified">0</span>
-        <span class="tab-label">已推播 (LINE)</span>
+        <span class="tab-label">已推播</span>
       </div>
       <div class="tab-card tab-interested" id="tab-已收藏" onclick="switchTab('已收藏')">
         <span class="tab-count" id="cnt-interested">0</span>
@@ -1037,39 +1091,48 @@
     </section>
 
     <section class="filter-panel">
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="search-input" class="search-input" placeholder="搜尋商品名稱、關鍵字、分類或價格..." oninput="onSearchChange(this.value)">
+      <div class="search-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="search-input" class="search-input" placeholder="搜尋優惠、品牌、分類..." oninput="onSearchChange(this.value)">
+        </div>
+        <button type="button" class="filter-toggle-btn" id="filter-drawer-btn" onclick="toggleFilterDrawer()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <span id="filter-btn-label">篩選</span>
+        </button>
       </div>
-      <div class="pill-strip" id="group-filter-bar">
-        <button type="button" class="filter-pill active" data-filter="全部" onclick="setGroupFilter('全部')">全部群組</button>
-        <button type="button" class="filter-pill" data-filter="來點好康" onclick="setGroupFilter('來點好康')">來點好康</button>
-        <button type="button" class="filter-pill" data-filter="省錢8群" onclick="setGroupFilter('省錢8群')">省錢8群</button>
-        <button type="button" class="filter-pill" data-filter="油飯DD" onclick="setGroupFilter('油飯DD')">油飯DD</button>
+
+      <div class="filter-drawer" id="filter-drawer">
+        <div class="pill-strip" id="group-filter-bar">
+          <button type="button" class="filter-pill active" data-filter="全部" onclick="setGroupFilter('全部')">全部群組</button>
+          <button type="button" class="filter-pill" data-filter="來點好康" onclick="setGroupFilter('來點好康')">來點好康</button>
+          <button type="button" class="filter-pill" data-filter="省錢8群" onclick="setGroupFilter('省錢8群')">省錢8群</button>
+          <button type="button" class="filter-pill" data-filter="油飯DD" onclick="setGroupFilter('油飯DD')">油飯DD</button>
+        </div>
+        <div class="pill-strip" id="platform-filter-bar">
+          <button type="button" class="filter-pill active" data-filter="全部" onclick="setPlatformFilter('全部')">全部平台</button>
+          <button type="button" class="filter-pill" data-filter="蝦皮" onclick="setPlatformFilter('蝦皮')">蝦皮</button>
+          <button type="button" class="filter-pill" data-filter="酷澎" onclick="setPlatformFilter('酷澎')">酷澎</button>
+          <button type="button" class="filter-pill" data-filter="momo" onclick="setPlatformFilter('momo')">momo</button>
+          <button type="button" class="filter-pill" data-filter="超商/點數" onclick="setPlatformFilter('超商/點數')">超商/點數</button>
+          <button type="button" class="filter-pill" data-filter="旅遊票券" onclick="setPlatformFilter('旅遊票券')">旅遊票券</button>
+          <button type="button" class="filter-pill" data-filter="金融支付" onclick="setPlatformFilter('金融支付')">金融支付</button>
+          <button type="button" class="filter-pill" data-filter="其他" onclick="setPlatformFilter('其他')">其他</button>
+        </div>
       </div>
-      <div class="pill-strip" id="platform-filter-bar">
-        <button type="button" class="filter-pill active" data-filter="全部" onclick="setPlatformFilter('全部')">全部平台</button>
-        <button type="button" class="filter-pill" data-filter="蝦皮" onclick="setPlatformFilter('蝦皮')">蝦皮</button>
-        <button type="button" class="filter-pill" data-filter="酷澎" onclick="setPlatformFilter('酷澎')">酷澎</button>
-        <button type="button" class="filter-pill" data-filter="momo" onclick="setPlatformFilter('momo')">momo</button>
-        <button type="button" class="filter-pill" data-filter="超商/點數" onclick="setPlatformFilter('超商/點數')">超商/點數</button>
-        <button type="button" class="filter-pill" data-filter="旅遊票券" onclick="setPlatformFilter('旅遊票券')">旅遊票券</button>
-        <button type="button" class="filter-pill" data-filter="金融支付" onclick="setPlatformFilter('金融支付')">金融支付</button>
-        <button type="button" class="filter-pill" data-filter="其他" onclick="setPlatformFilter('其他')">其他</button>
-      </div>
+
       <div class="subtab-bar" id="pending-pref-bar">
-        <span>待確認依個人興趣優先排序</span>
+        <span>依推薦評分排序</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="filter-pill" id="only-pref-btn" onclick="toggleOnlyPreferred()">只看符合興趣分類</button>
-          <button type="button" class="filter-pill" id="dismiss-all-pending-btn" style="border-color:var(--warn); color:var(--warn);" onclick="onDismissAllPending()">全部略過清空 (不扣分)</button>
+          <button type="button" class="filter-pill" id="only-pref-btn" onclick="toggleOnlyPreferred()">只看喜好分類</button>
+          <button type="button" class="filter-pill" id="dismiss-all-pending-btn" style="color:var(--warn);" onclick="onDismissAllPending()">全部略過清空</button>
         </div>
       </div>
       <div class="subtab-bar" id="filtered-subbar" style="display:none;">
-        <span>過濾檢視模式：</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="filter-pill active" id="sub-filtered-btn" onclick="setFilteredSubMode('已過濾')">偏好黑名單 (<span id="cnt-sub-filtered">0</span>)</button>
+          <button type="button" class="filter-pill active" id="sub-filtered-btn" onclick="setFilteredSubMode('已過濾')">黑名單 (<span id="cnt-sub-filtered">0</span>)</button>
           <button type="button" class="filter-pill" id="sub-dismissed-btn" onclick="setFilteredSubMode('已略過')">已略過 (<span id="cnt-sub-dismissed">0</span>)</button>
-          <button type="button" class="filter-pill" id="sub-ignored-btn" onclick="setFilteredSubMode('已忽略')">已忽略雜訊 (<span id="cnt-sub-ignored">0</span>)</button>
+          <button type="button" class="filter-pill" id="sub-ignored-btn" onclick="setFilteredSubMode('已忽略')">已忽略 (<span id="cnt-sub-ignored">0</span>)</button>
         </div>
       </div>
     </section>
@@ -1283,7 +1346,7 @@
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.4.0</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.5.0</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1295,7 +1358,7 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.4.0";
+    const PWA_VERSION = "1.5.0";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
@@ -1381,14 +1444,14 @@
       document.documentElement.setAttribute("data-theme", safe);
       localStorage.setItem("deals_theme", safe);
       const bgs = {
-        "dark": "#0b0f19",
-        "white": "#f8fafc",
+        "dark": "#000000",
+        "white": "#f5f5f7",
         "milktea": "#f6efe6",
         "pink": "#fdf2f8",
         "cyberpunk": "#080012"
       };
       const meta = document.getElementById("theme-color-meta");
-      if (meta) meta.setAttribute("content", bgs[safe] || "#0b0f19");
+      if (meta) meta.setAttribute("content", bgs[safe] || "#000000");
       document.querySelectorAll(".theme-opt").forEach(function(btn) {
         btn.classList.toggle("active", btn.getAttribute("data-theme-val") === safe);
       });
@@ -1533,11 +1596,27 @@
       renderDeals();
     }
 
+    function toggleFilterDrawer() {
+      const drawer = document.getElementById("filter-drawer");
+      if (drawer) drawer.classList.toggle("open");
+    }
+
+    function updateFilterToggleBadge() {
+      const btn = document.getElementById("filter-drawer-btn");
+      const lbl = document.getElementById("filter-btn-label");
+      const activeParts = [];
+      if (appState.groupFilter !== "全部") activeParts.push(appState.groupFilter);
+      if (appState.platformFilter !== "全部") activeParts.push(appState.platformFilter);
+      if (btn) btn.classList.toggle("has-active", activeParts.length > 0);
+      if (lbl) lbl.textContent = activeParts.length > 0 ? ("篩選 (" + activeParts.length + ")") : "篩選";
+    }
+
     function setGroupFilter(grp) {
       appState.groupFilter = grp;
       document.querySelectorAll("#group-filter-bar .filter-pill").forEach(function(el) {
         el.classList.toggle("active", el.getAttribute("data-filter") === grp);
       });
+      updateFilterToggleBadge();
       renderDeals();
     }
 
@@ -1546,6 +1625,7 @@
       document.querySelectorAll("#platform-filter-bar .filter-pill").forEach(function(el) {
         el.classList.toggle("active", el.getAttribute("data-filter") === plat);
       });
+      updateFilterToggleBadge();
       renderDeals();
     }
 
@@ -1651,19 +1731,17 @@
 
       const htmlParts = list.map(function(d) {
         const isFree = String(d.reason || "").indexOf("白名單") !== -1 || d.price === "免費";
-        const isWatch = String(d.reason || "").indexOf("關注") !== -1 || String(d.reason || "").indexOf("LINE 推播") !== -1;
+        const isWatch = String(d.reason || "").indexOf("關注") !== -1 || String(d.reason || "").indexOf("LINE 推播") !== -1 || String(d.reason || "").indexOf("推播") !== -1;
 
-        let badges = "";
-        if (isFree) badges += '<span class="badge free">免費/神價推播</span>';
-        else if (isWatch) badges += '<span class="badge watch">推播命中</span>';
-        else if (d.status === "待確認" && Number(d.recommendScore || 0) >= 65) badges += '<span class="badge free">推薦 ' + Number(d.recommendScore) + '分</span>';
-        else if (d.status === "待確認" && d.isPreferredCategory) badges += '<span class="badge watch">喜好分類</span>';
-        if (d.platform) badges += '<span class="badge">' + escapeHtml(d.platform) + '</span>';
-        if (d.category) badges += '<span class="badge cat">' + escapeHtml(d.category) + '</span>';
-        if (d.group) badges += '<span class="badge">' + escapeHtml(d.group) + '</span>';
-        if (Number(d.mergeCount || 1) > 1) {
-          badges += '<span class="badge merged">合併 ' + Number(d.mergeCount) + ' 則</span>';
-        }
+        let highlightTag = "";
+        if (isFree) highlightTag = '<span class="meta-highlight">免費神價</span>';
+        else if (isWatch && d.status === "已通知") highlightTag = '<span class="meta-highlight accent">已推播</span>';
+        else if (d.status === "待確認" && Number(d.recommendScore || 0) >= 65) highlightTag = '<span class="meta-highlight">推薦 ' + Number(d.recommendScore) + '</span>';
+
+        const shortTime = String(d.receivedAt || "").replace(/^\d{4}\//, "").slice(0, 11);
+        const metaParts = [d.platform, d.category, d.group].filter(Boolean);
+        if (Number(d.mergeCount || 1) > 1) metaParts.push("合併" + Number(d.mergeCount) + "則");
+        const metaText = metaParts.join(" · ");
 
         const priceHtml = (d.price || d.discount)
           ? '<div class="price-box">' +
@@ -1676,81 +1754,84 @@
           ? '<div class="kw-row">' + d.keywords.map(function(kw) {
               const kwLow = kw.toLowerCase();
               const pen = penaltyMap["關鍵字:" + kwLow];
-              const penHtml = pen ? '<span class="kw-penalty">(扣分 ' + pen + '/' + kwLimit + ')</span>' : '';
+              const penHtml = pen ? '<span class="kw-penalty">(' + pen + '/' + kwLimit + ')</span>' : '';
               const isTracked = !!trackedKwSet[kwLow];
               const trackBtnHtml = isTracked
-                ? '<button type="button" class="kw-track-btn active" title="已在 LINE 推播清單" onclick="quickTrackKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">已設推播</button>'
-                : '<button type="button" class="kw-track-btn" title="加入 LINE 推播清單" onclick="quickTrackKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">+推播</button>';
+                ? '<button type="button" class="kw-track-btn active" onclick="quickTrackKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">已推播</button>'
+                : '<button type="button" class="kw-track-btn" onclick="quickTrackKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">+推播</button>';
               return '<span class="kw-chip">' +
                 '<span>' + escapeHtml(kw) + '</span>' + penHtml +
                 trackBtnHtml +
-                '<button type="button" class="kw-block-btn" title="永久封鎖此關鍵字" onclick="quickBlockKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">封鎖</button>' +
+                '<button type="button" class="kw-block-btn" onclick="quickBlockKeyword(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(kw) + '\')">封鎖</button>' +
               '</span>';
             }).join("") + '</div>'
           : '';
 
-        const linksHtml = (d.urls && d.urls.length > 0)
-          ? '<div class="links-row">' + d.urls.map(function(u, idx) {
-              const label = d.urls.length > 1 ? ('前往連結 ' + (idx + 1)) : '前往優惠頁面';
-              return '<a class="link-btn" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
-                label + '</a>';
-            }).join("") + '</div>'
-          : '';
+        const linkItems = [];
+        if (d.promoCode) {
+          linkItems.push('<button type="button" class="link-btn" style="background:var(--warn-soft); color:var(--warn); cursor:pointer;" onclick="copyPromoCode(\'' + escapeJsStr(d.promoCode) + '\')">複製序號：' + escapeHtml(d.promoCode) + '</button>');
+        }
+        if (d.urls && d.urls.length > 0) {
+          d.urls.forEach(function(u, idx) {
+            const label = d.urls.length > 1 ? ('連結 ' + (idx + 1)) : '前往優惠';
+            linkItems.push('<a class="link-btn" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+              label + '</a>');
+          });
+        }
+        const linksHtml = linkItems.length > 0 ? '<div class="links-row">' + linkItems.join("") + '</div>' : '';
 
-        const promoCodeHtml = d.promoCode
-          ? '<div class="links-row"><button type="button" class="link-btn" style="background:var(--warn-soft); color:var(--warn); cursor:pointer;" onclick="copyPromoCode(\'' + escapeJsStr(d.promoCode) + '\')">複製折扣碼：' + escapeHtml(d.promoCode) + '</button></div>'
-          : '';
+        const safeDomId = "det_" + escapeHtml(d.id).replace(/[^a-zA-Z0-9_-]/g, "_");
+        const canBlockCat = d.category && d.category !== "其他商品" && d.category !== "免費好康";
 
         let actionsHtml = "";
         if (d.status === "待確認") {
-          const canBlockCat = d.category && d.category !== "其他商品" && d.category !== "免費好康";
           actionsHtml = '<div class="deal-actions cols-4">' +
+            '<button type="button" class="act-btn subtle" onclick="onDismissDeal(\'' + escapeJsStr(d.id) + '\')">略過</button>' +
             '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">沒興趣</button>' +
-            (canBlockCat
-              ? '<button type="button" class="act-btn block-cat" onclick="onBlockCategory(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(d.category) + '\')">封鎖分類：' + escapeHtml(d.category) + '</button>'
-              : '<button type="button" class="act-btn" disabled style="opacity:0.45; cursor:not-allowed;">不封鎖泛用分類</button>') +
             '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>' +
-            '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為 LINE 推播</button>' +
+            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">更多</button>' +
           '</div>';
         } else if (d.status === "已過濾" || d.status === "已略過" || d.status === "已忽略") {
           actionsHtml = '<div class="deal-actions">' +
-            '<button type="button" class="act-btn" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">還原至待確認</button>' +
-            '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">加入收藏</button>' +
+            '<button type="button" class="act-btn subtle" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">還原</button>' +
+            '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>' +
+            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">詳情</button>' +
           '</div>';
         } else {
-          actionsHtml = '<div class="deal-actions" style="grid-template-columns: repeat(3, 1fr);">' +
-            '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為 LINE 推播</button>' +
-            '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">沒興趣</button>' +
+          actionsHtml = '<div class="deal-actions">' +
+            '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為推播</button>' +
             (d.status === "已通知"
               ? '<button type="button" class="act-btn like" onclick="onMarkInterestedSimple(\'' + escapeJsStr(d.id) + '\')">收藏</button>'
-              : '<button type="button" class="act-btn" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">移回待確認</button>') +
+              : '<button type="button" class="act-btn subtle" onclick="onRestoreDeal(\'' + escapeJsStr(d.id) + '\', \'待確認\')">移回待確認</button>') +
+            '<button type="button" class="act-btn subtle" onclick="toggleRawBox(\'' + safeDomId + '\')">更多</button>' +
           '</div>';
         }
 
-        const safeDomId = "raw_" + escapeHtml(d.id).replace(/[^a-zA-Z0-9_-]/g, "_");
-        const quickDismissBtn = d.status === "待確認"
-          ? '<button type="button" class="kw-track-btn" style="background:var(--card-soft); color:var(--text-muted); border:1px solid var(--card-border);" title="單純略過此則（不扣分、不收藏、未刪除）" onclick="onDismissDeal(\'' + escapeJsStr(d.id) + '\')">略過</button>'
-          : '';
+        const drawerExtraActions = '<div class="deal-actions cols-2" style="padding-top:0;">' +
+          '<button type="button" class="act-btn track" onclick="openTrackModal(\'' + escapeJsStr(d.id) + '\')">設為推播關鍵字 / 分類</button>' +
+          (canBlockCat
+            ? '<button type="button" class="act-btn block-cat" onclick="onBlockCategory(\'' + escapeJsStr(d.id) + '\', \'' + escapeJsStr(d.category) + '\')">封鎖分類：' + escapeHtml(d.category) + '</button>'
+            : '<button type="button" class="act-btn dislike" onclick="onMarkNotInterested(\'' + escapeJsStr(d.id) + '\')">標記沒興趣</button>') +
+        '</div>';
+
         return '<article class="deal-card" id="card_' + escapeHtml(d.id) + '">' +
           '<div class="deal-meta-top">' +
-            '<div class="badge-group">' + badges + '</div>' +
-            '<div style="display:flex; align-items:center; gap:6px;">' +
-              '<span class="deal-time">' + escapeHtml(d.receivedAt) + '</span>' +
-              quickDismissBtn +
-            '</div>' +
+            '<div class="meta-line">' + highlightTag + '<span>' + escapeHtml(metaText) + '</span></div>' +
+            '<span class="deal-time">' + escapeHtml(shortTime) + '</span>' +
           '</div>' +
           '<div class="deal-body">' +
             '<h3 class="deal-title">' + escapeHtml(d.titleSummary) + '</h3>' +
             priceHtml +
           '</div>' +
-          kwHtml +
-          promoCodeHtml +
           linksHtml +
-          (d.reason ? '<div class="deal-reason">判定依據：' + escapeHtml(d.reason) + (d.lineSent && d.lineSent !== "否" ? ' | LINE：' + escapeHtml(d.lineSent) : '') + '</div>' : '') +
-          '<button type="button" class="raw-toggle" onclick="toggleRawBox(\'' + safeDomId + '\')">檢視原始訊息</button>' +
-          '<div class="raw-box" id="' + safeDomId + '">' + escapeHtml(d.rawText) + '</div>' +
           actionsHtml +
+          '<div class="card-details-drawer" id="' + safeDomId + '">' +
+            kwHtml +
+            drawerExtraActions +
+            (d.reason ? '<div class="deal-reason">' + escapeHtml(d.reason) + (d.lineSent && d.lineSent !== "否" ? ' · 推播：' + escapeHtml(d.lineSent) : '') + '</div>' : '') +
+            '<div class="raw-box open">' + escapeHtml(d.rawText) + '</div>' +
+          '</div>' +
         '</article>';
       });
 
