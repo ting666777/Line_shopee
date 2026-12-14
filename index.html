@@ -1192,6 +1192,16 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label">Bark 免費無限推播網址 / Key（iOS 推薦，目前：<span id="bark-status-badge">未設定</span>）</label>
+          <input type="password" id="set-bark-key" class="form-input" placeholder="直接貼上 Bark App 複製的網址（如 https://api.day.app/xxxxx/...）">
+        </div>
+
+        <label class="switch-row" style="cursor:pointer;">
+          <span>啟用 Bark 免費無限推播通知（iOS 推薦）</span>
+          <input type="checkbox" id="set-bark-enabled" checked>
+        </label>
+
+        <div class="form-group">
           <label class="form-label">LINE Messaging API Channel Access Token（<span id="token-status-badge">未設定</span>）</label>
           <input type="password" id="set-line-token" class="form-input" placeholder="貼入新的 Channel Access Token（留空則維持原設定）">
         </div>
@@ -1202,7 +1212,7 @@
         </div>
 
         <label class="switch-row" style="cursor:pointer;">
-          <span>啟用 LINE 自動推播通知</span>
+          <span>啟用 LINE 自動推播通知（免費版每月限 200 則）</span>
           <input type="checkbox" id="set-line-enabled" checked>
         </label>
 
@@ -1235,6 +1245,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="icon-btn primary" style="flex:1; justify-content:center;" onclick="saveAllSettings()">儲存系統設定</button>
+          <button type="button" class="icon-btn" onclick="triggerTestBarkNotify()">發送 Bark 測試通知</button>
           <button type="button" class="icon-btn" onclick="triggerTestLineNotify()">發送 LINE 測試通知</button>
           <button type="button" class="icon-btn" onclick="applyPresetFromSettings()">套用三群組語料分類與偏好預設</button>
         </div>
@@ -1260,14 +1271,14 @@
         </div>
 
         <div class="form-group" id="notify-logs-section">
-          <label class="form-label">最近 LINE 通知紀錄</label>
+          <label class="form-label">最近推播通知紀錄（Bark / LINE）</label>
           <div id="notify-logs-list" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;"></div>
         </div>
 
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.2.3</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.3.0</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1279,7 +1290,7 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.2.3";
+    const PWA_VERSION = "1.3.0";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
@@ -2285,6 +2296,12 @@
       const currentTheme = localStorage.getItem("deals_theme") || s.THEME || "dark";
       selectTheme(currentTheme, true);
 
+      document.getElementById("bark-status-badge").textContent = s.hasBarkKey
+        ? ("已設定 " + (s.barkKeyPreview || ""))
+        : "尚未設定";
+      document.getElementById("set-bark-key").value = "";
+      document.getElementById("set-bark-enabled").checked = String(s.BARK_NOTIFY_ENABLED || "TRUE").toUpperCase() !== "FALSE";
+
       document.getElementById("token-status-badge").textContent = s.hasLineToken
         ? ("已設定 " + (s.lineTokenPreview || ""))
         : "尚未設定";
@@ -2327,6 +2344,7 @@
       }
 
       const payloadSettings = {
+        BARK_NOTIFY_ENABLED: document.getElementById("set-bark-enabled").checked ? "TRUE" : "FALSE",
         LINE_TARGET_ID: document.getElementById("set-line-target").value.trim(),
         LINE_NOTIFY_ENABLED: document.getElementById("set-line-enabled").checked ? "TRUE" : "FALSE",
         FREE_OVERRIDE_BLACKLIST: document.getElementById("set-free-override").checked ? "TRUE" : "FALSE",
@@ -2337,6 +2355,11 @@
         WEB_APP_URL: customGasUrl || DEFAULT_GAS_WEB_APP_URL,
         THEME: localStorage.getItem("deals_theme") || "dark"
       };
+
+      const newBarkKey = document.getElementById("set-bark-key").value.trim();
+      if (newBarkKey) {
+        payloadSettings.BARK_KEY = newBarkKey;
+      }
 
       const newToken = document.getElementById("set-line-token").value.trim();
       if (newToken) {
@@ -2349,6 +2372,10 @@
           banner.style.display = "block";
           if (res && res.success) {
             appState.settings = res.settings || appState.settings;
+            document.getElementById("bark-status-badge").textContent = appState.settings.hasBarkKey
+              ? ("已設定 " + (appState.settings.barkKeyPreview || ""))
+              : "尚未設定";
+            document.getElementById("set-bark-key").value = "";
             document.getElementById("token-status-badge").textContent = appState.settings.hasLineToken
               ? ("已設定 " + (appState.settings.lineTokenPreview || ""))
               : "尚未設定";
@@ -2365,6 +2392,23 @@
           banner.style.display = "block";
           banner.className = "result-banner error";
           banner.textContent = "儲存失敗：" + err.message;
+        });
+    }
+
+    function triggerTestBarkNotify() {
+      const banner = document.getElementById("settings-result-banner");
+      banner.style.display = "block";
+      banner.className = "result-banner";
+      banner.textContent = "正在發送 Bark 測試推播...";
+
+      callBackendApi("testBarkNotify", {})
+        .then(function(res) {
+          banner.className = res && res.success ? "result-banner" : "result-banner error";
+          banner.textContent = (res && res.message) ? res.message : "測試完成";
+        })
+        .catch(function(err) {
+          banner.className = "result-banner error";
+          banner.textContent = "Bark 測試失敗：" + err.message;
         });
     }
 
