@@ -1117,7 +1117,7 @@
       </div>
       <div class="modal-subhead">
         <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px; line-height:1.45;">
-          判斷順序：<strong style="color:var(--bad);">1. 黑名單封鎖（直接擋掉）</strong> / <strong style="color:var(--good);">2. LINE 推播清單（立刻傳 LINE）</strong> / <strong style="color:var(--accent);">3. 網頁待確認</strong>
+          規則「<strong style="color:var(--accent);">後蓋前</strong>」：新加推播會自動移出黑名單；新加封鎖會自動移出推播。多商品合集只要含推播項就會通知（並自動帶入該項連結）！
         </div>
         <div class="pill-strip" id="rules-tab-bar" style="padding-bottom:0;">
           <button type="button" class="filter-pill active" data-rule-tab="推播" onclick="switchRulesTab('推播')">LINE 推播清單</button>
@@ -1283,7 +1283,7 @@
         <div class="version-footer">
           <div>
             <span style="color:var(--text-muted);">系統版本：</span>
-            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.3.1</span>
+            <span id="settings-pwa-version-label" style="font-weight:800; color:var(--accent);">1.4.0</span>
           </div>
           <button type="button" class="close-btn" onclick="forceUpdatePwa()">強制檢查更新</button>
         </div>
@@ -1295,7 +1295,7 @@
 
   <script>
     // 版本編號規範：自 1.0.0 起算；小更新為 1.1.0 / 1.2.0，極小修正為 1.0.1 / 1.0.2
-    const PWA_VERSION = "1.3.1";
+    const PWA_VERSION = "1.4.0";
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoxpF0yUrV4nZsbTvyHIqf-6Q5EeD5r_ogkjn3cJBgRwh3shxES-gsrOJbDVo0hTyE/exec";
     const CACHE_KEY = "deals_fast_dash_cache_v1";
 
@@ -1634,6 +1634,9 @@
 
       if (appState.activeTab === "待確認") {
         list.sort(function(a, b) {
+          const sa = Number(a.recommendScore || 50);
+          const sb = Number(b.recommendScore || 50);
+          if (sa !== sb) return sb - sa;
           const pa = a.isPreferredCategory ? 1 : 0;
           const pb = b.isPreferredCategory ? 1 : 0;
           if (pa !== pb) return pb - pa;
@@ -1652,7 +1655,8 @@
 
         let badges = "";
         if (isFree) badges += '<span class="badge free">免費/神價推播</span>';
-        else if (isWatch) badges += '<span class="badge watch">LINE 推播命中</span>';
+        else if (isWatch) badges += '<span class="badge watch">推播命中</span>';
+        else if (d.status === "待確認" && Number(d.recommendScore || 0) >= 65) badges += '<span class="badge free">推薦 ' + Number(d.recommendScore) + '分</span>';
         else if (d.status === "待確認" && d.isPreferredCategory) badges += '<span class="badge watch">喜好分類</span>';
         if (d.platform) badges += '<span class="badge">' + escapeHtml(d.platform) + '</span>';
         if (d.category) badges += '<span class="badge cat">' + escapeHtml(d.category) + '</span>';
